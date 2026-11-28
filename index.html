@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقارنة المصحف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe6; --card:#ffffff; --ink:#1c2b2f; --muted:#62727a; --line:#e6e0d2;
+  --primary:#0e6b5c; --primary2:#17927d; --accent:#c9a24b;
+  --warn-bg:#fff7e1; --warn-line:#e2b43f; --warn-ink:#5b4300;
+  --bad:#c0392b; --bad-bg:#fdecea; --ok:#2e8b57; --ok-bg:#e8f6ee; --info:#2563a8; --info-bg:#e8f0fb;
+  --amber:#b7791f; --amber-bg:#fff3d6; --shadow:0 6px 24px rgba(20,40,40,.08);
+}
+:root[data-theme=dark]{
+  --bg:#0f1a1c; --card:#162326; --ink:#e8efee; --muted:#93a5a8; --line:#243639;
+  --primary:#27b79f; --primary2:#1d8f7d; --accent:#d9b660;
+  --warn-bg:#2a2410; --warn-line:#a07d1f; --warn-ink:#f1dca0;
+  --bad:#ff7b6b; --bad-bg:#3a1e1b; --ok:#5fcf8f; --ok-bg:#16301f; --info:#7db4f5; --info-bg:#172a42;
+  --amber:#f0b95a; --amber-bg:#33290f; --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7;font-size:16px}
+.quran{font-family:"Amiri Quran","Amiri","Scheherazade New","Traditional Arabic","KFGQPC Uthmanic Script HAFS",serif;font-size:21px;line-height:2}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 60px}
+header.hero{background:linear-gradient(135deg,#0b4f45 0%,#0e6b5c 55%,#17927d 100%);color:#fff;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:0;opacity:.14;
+  background-image:radial-gradient(circle at 20% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,#fff 0 2px,transparent 3px);
+  background-size:46px 46px}
+.hero-in{max-width:1040px;margin:0 auto;padding:34px 18px 54px;position:relative;display:flex;align-items:center;gap:18px}
+.logo{width:68px;height:68px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.hero h1{margin:0;font-size:32px;font-weight:800;letter-spacing:.2px}
+.hero p{margin:4px 0 0;opacity:.9;font-size:16px}
+.tools{margin-inline-start:auto;display:flex;gap:8px}
+.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;font-size:14px}
+.ghost:hover{background:rgba(255,255,255,.25)}
+main{margin-top:-30px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px}
+.step{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.disclaimer{background:var(--warn-bg);border:1.5px solid var(--warn-line);color:var(--warn-ink);display:flex;gap:14px;align-items:flex-start}
+.disclaimer svg{flex:none;width:30px;height:30px;margin-top:3px}
+.disclaimer h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.disclaimer p{margin:0;font-size:15.5px}
+.drop{border:2px dashed var(--primary2);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;transition:.18s;background:linear-gradient(180deg,transparent,rgba(23,146,125,.05))}
+.drop:hover,.drop.over{background:rgba(23,146,125,.12);transform:translateY(-1px)}
+.drop svg{width:46px;height:46px;color:var(--primary2)}
+.drop b{display:block;font-size:17px;margin-top:6px}
+.drop small{color:var(--muted)}
+.chips{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.chip{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg)}
+.ext{font-size:11px;font-weight:800;color:#fff;border-radius:7px;padding:4px 7px;min-width:48px;text-align:center}
+.ext.pptx{background:#d24726}.ext.docx{background:#2b579a}.ext.xlsx,.ext.xlsm{background:#217346}.ext.txt,.ext.md{background:#6b7b83}
+.chip .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext;text-align:right}
+.chip .sz{color:var(--muted);font-size:13px}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:2px 6px;border-radius:8px}
+.x:hover{background:var(--bad-bg);color:var(--bad)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.sw{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.sw:first-of-type{border-top:0}
+.sw input{width:20px;height:20px;accent-color:var(--primary);margin-top:4px}
+.sw span b{display:block}.sw span small{color:var(--muted)}
+.field{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit}
+button.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:0;border-radius:14px;padding:14px 30px;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(14,107,92,.3);transition:.15s}
+button.primary:hover{transform:translateY(-1px)}
+button.primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+button.sec{background:var(--card);color:var(--primary);border:1.5px solid var(--primary);border-radius:12px;padding:9px 16px;font:inherit;font-weight:500;cursor:pointer}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .35s}
+.log{font-size:13.5px;color:var(--muted);min-height:40px}
+.hide{display:none!important}
+.fcard{border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;background:var(--card)}
+.fhead{padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(180deg,rgba(23,146,125,.08),transparent)}
+.fhead h3{margin:0;font-size:17px;unicode-bidi:plaintext}
+.range{color:var(--primary);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;padding:0 18px 16px}
+.stat{border-radius:12px;padding:10px 12px;text-align:center;background:var(--bg);border:1px solid var(--line)}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.bad{background:var(--bad-bg);border-color:transparent}.stat.bad b{color:var(--bad)}
+.stat.amber{background:var(--amber-bg);border-color:transparent}.stat.amber b{color:var(--amber)}
+.stat.info{background:var(--info-bg);border-color:transparent}.stat.info b{color:var(--info)}
+.stat.ok{background:var(--ok-bg);border-color:transparent}.stat.ok b{color:var(--ok)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px;border-top:1px solid var(--line);padding-top:12px}
+.tab{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab em{font-style:normal;opacity:.75;margin-inline-start:5px}
+.pane{padding:14px 18px 18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{background:var(--bg);text-align:right;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.q{min-width:120px}
+.badge{display:inline-block;border-radius:8px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}.badge.amber{background:var(--amber-bg);color:var(--amber)}.badge.info{background:var(--info-bg);color:var(--info)}
+.empty{text-align:center;padding:22px;color:var(--ok);font-weight:700}
+.more{color:var(--muted);font-size:13px;margin-top:8px}
+.notes li{margin:5px 0}.notes li.h{list-style:none;font-weight:700;margin-top:12px}
+.resbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+footer button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+@media (max-width:640px){.hero h1{font-size:24px}.logo{width:50px;height:50px}.tools{display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+    <polygon points="50,4 62,20 82,18 80,38 96,50 80,62 82,82 62,80 50,96 38,80 18,82 20,62 4,50 20,38 18,18 38,20" fill="#c9a24b"/>
+    <polygon points="50,14 59,27 75,25 73,41 86,50 73,59 75,75 59,73 50,86 41,73 25,75 27,59 14,50 27,41 25,25 41,27" fill="#0b4f45"/>
+    <circle cx="50" cy="50" r="13" fill="#c9a24b"/><circle cx="50" cy="50" r="7" fill="#0b4f45"/>
+  </svg>
+  <div><h1>مراجعة مصحف التوطئة البصرية</h1><p>قارن ملفات العروض والمستندات بنص تنزيل العثماني، وارصد فروق الحروف والتشكيل والنقص والتكرار</p></div>
+  <div class="tools"><button class="ghost" id="theme">الوضع الداكن</button></div>
+</div></header>
+
+<div class="wrap"><main>
+  <section class="card disclaimer" id="disc"></section>
+
+  <section class="card">
+    <h2><span class="step">1</span> الملفات المراد فحصها</h2>
+    <p class="sub">اسحب الملفات هنا أو اضغط للاختيار — pptx · docx · xlsx · txt (يمكن اختيار عدة ملفات)</p>
+    <div class="drop" id="drop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+      <b>أفلت الملفات هنا</b><small>أو اضغط لاختيارها من جهازك — تبقى الملفات على جهازك ولا تُرسل إلى أي موقع</small>
+      <input type="file" id="pick" multiple accept=".pptx,.docx,.xlsx,.xlsm,.txt,.md" hidden>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span> المرجع والإعدادات</h2>
+    <div class="row" style="margin:10px 0 6px"><span id="refpill"></span>
+      <button class="sec hide" id="refbtn">استخدام مرجع آخر</button>
+      <input type="file" id="refpick" accept=".txt" hidden></div>
+    <p class="sub" style="margin-top:6px">المرجع: نص تنزيل العثماني بصيغة quran-uthmani.txt (من tanzil.net).</p>
+    <label class="sw"><input type="checkbox" id="oDia"><span><b>تجاهل التشكيل</b><small>مقارنة الحروف والمسافات فقط</small></span></label>
+    <label class="sw"><input type="checkbox" id="oAuto"><span><b>تضمين الأشكال الجاهزة (AutoShape)</b><small>الافتراضي يستبعدها لأنها عناوين جانبية؛ فعّله إن كانت الآيات مكتوبة فيها</small></span></label>
+    <div class="hide" id="colbox" style="padding-top:10px;border-top:1px solid var(--line)">
+      <b>عمود النص في ملف xlsx</b> <small style="color:var(--muted)">(اتركه فارغًا للكشف التلقائي)</small>
+      <input class="field" id="col" placeholder="مثال: النص المستخرج أو B" style="margin-top:6px">
+    </div>
+  </section>
+
+  <div style="text-align:center;margin:6px 0 22px"><button class="primary" id="go" disabled>ابدأ الفحص</button></div>
+
+  <section class="card hide" id="prog">
+    <h2>جارٍ الفحص…</h2>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="hide" id="res">
+    <div class="resbar">
+      <h2 style="margin:0;font-size:22px">نتائج الفحص</h2>
+      <a id="dl" download="تقرير_مقارنة_المصحف.xlsx"><button class="primary" style="padding:10px 22px;font-size:16px">تحميل التقرير الكامل (Excel)</button></a>
+    </div>
+    <div class="card disclaimer" id="disc2"></div>
+    <div id="files"></div>
+    <div class="card"><h2>الفجوات والتداخل والملاحظات</h2><ul class="notes" id="notes"></ul></div>
+  </section>
+</main>
+<footer>تعمل الأداة بالكامل داخل متصفحك؛ لا تُرفع ملفاتك إلى أي خادم.<br>نص المرجع: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Quran Text (Uthmani)</a> © Tanzil Project — نسخة غير معدّلة، بشروط الترخيص المذكورة في ملف المرجع.</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n).toLocaleString('ar-EG');
+const sizeTxt=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>';
+let files=[], info=null, polling=null;
+
+function renderDisc(d){
+  const h=WARN+'<div><h3>'+esc(d.title)+'</h3><p>'+esc(d.text)+'</p></div>';
+  $('#disc').innerHTML=h; $('#disc2').innerHTML=h;
+}
+function updateGo(){ $('#go').disabled=!(files.length&&info&&info.ref_found); $('#colbox').classList.toggle('hide',!files.some(f=>/\.xlsx?m?$/i.test(f.name))); }
+function renderChips(){
+  $('#chips').innerHTML=files.map((f,i)=>{const e=(f.name.split('.').pop()||'').toLowerCase();
+    return '<div class="chip"><span class="ext '+esc(e)+'">'+esc(e.toUpperCase())+'</span><span class="nm">'+esc(f.name)+'</span><span class="sz">'+sizeTxt(f.size)+'</span><button class="x" data-i="'+i+'" title="إزالة">×</button></div>';}).join('');
+  document.querySelectorAll('.x').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.i,1);renderChips();updateGo();});
+  updateGo();
+}
+function addFiles(list){
+  for(const f of list){ if(!/\.(pptx|docx|xlsx|xlsm|txt|md)$/i.test(f.name)) continue;
+    if(!files.some(x=>x.name===f.name&&x.size===f.size)) files.push(f); }
+  renderChips();
+}
+const drop=$('#drop');
+drop.onclick=()=>$('#pick').click();
+$('#pick').onchange=e=>{addFiles(e.target.files);e.target.value='';};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+
+
+let worker=null, ready=false, reportURL=null, logs=[], cnt={e:0,c:0};
+const DISC={title:'تنبيه منهجي بشأن نتائج الفحص',text:'هذه الأداة وسيلة مساعدة لمقارنة النصوص واكتشاف الاختلافات المحتملة بين الملفات والمرجع المستخدم. لا تُعد نتائج الفحص اعتمادًا نهائيًا للنص القرآني، ويجب مراجعة الاختلافات والتحقق منها بشريًا وفق المرجع المعتمد.'};
+function pill(cls,txt){ $('#refpill').innerHTML='<span class="pill '+cls+'">'+esc(txt)+'</span>'; }
+function boot(){
+  info={ref_found:false,ref_name:'',disclaimer:DISC}; renderDisc(DISC); pill('amber','… جارٍ تحميل محرك الفحص (يستغرق دقيقة في أول مرة فقط)');
+  worker=new Worker('worker.js');
+  worker.onmessage=e=>{ const m=e.data;
+    if(m.type==='status'){ pill('amber','… '+m.msg); }
+    else if(m.type==='ready'){ ready=true; info.ref_found=true; info.ref_name=m.ref_name; renderRef(); $('#refbtn').classList.remove('hide'); }
+    else if(m.type==='ref'){ info.ref_name=m.ref_name; renderRef(); }
+    else if(m.type==='log'){ logs.push(m.msg); if(m.msg.startsWith('استخراج'))cnt.e++; else if(m.msg.startsWith('مقارنة'))cnt.c++;
+      const t=Math.max(1,files.length); $('#barfill').style.width=Math.min(93,(cnt.e+cnt.c)/(2*t+1)*100)+'%';
+      $('#log').innerHTML=logs.slice(-12).map(l=>'<div>'+esc(l)+'</div>').join(''); }
+    else if(m.type==='done'){ if(reportURL) URL.revokeObjectURL(reportURL);
+      reportURL=URL.createObjectURL(new Blob([m.report],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+      $('#dl').href=reportURL; showResults(m.result); $('#prog').classList.add('hide'); $('#go').disabled=false; }
+    else if(m.type==='error'){ if(!ready){ pill('bad','✗ تعذّر تحميل المحرك: '+m.msg); } else fail(m.msg); }
+    else if(m.type==='refbad'){ alert(m.msg); }
+  };
+  worker.onerror=e=>pill('bad','✗ خطأ في المحرك: '+(e.message||''));
+}
+function renderRef(){
+  pill(info.ref_found?'ok':'bad', info.ref_found?'✓ المرجع جاهز: '+info.ref_name:'✗ لم يُحمَّل المرجع'); updateGo();
+}
+$('#refbtn').onclick=()=>$('#refpick').click();
+$('#refpick').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const buf=await f.arrayBuffer(); worker.postMessage({type:'setref',name:f.name,buf},[buf]); e.target.value=''; };
+$('#theme').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';$('#theme').textContent=d?'الوضع الداكن':'الوضع الفاتح';};
+$('#go').onclick=async()=>{
+  $('#go').disabled=true; $('#res').classList.add('hide'); $('#prog').classList.remove('hide'); logs=[]; cnt={e:0,c:0};
+  $('#prog h2').textContent='جارٍ الفحص…'; $('#barfill').style.width='2%'; $('#log').textContent='قراءة الملفات…';
+  $('#prog').scrollIntoView({behavior:'smooth',block:'center'});
+  try{
+    const items=[]; for(const f of files) items.push({name:f.name,buf:await f.arrayBuffer()});
+    worker.postMessage({type:'run',items,opts:{skip:$('#oDia').checked,auto:$('#oAuto').checked,column:$('#col').value.trim()}},items.map(i=>i.buf));
+  }catch(err){ fail(err.message); }
+};
+function fail(msg){ $('#prog h2').textContent='تعذّر إكمال الفحص'; $('#log').innerHTML='<span style="color:var(--bad)">'+esc(msg)+'</span>'; $('#go').disabled=false; }
+
+const KIND={'خطأ في التشكيل':'bad','تدقيق بصري':'amber'};
+function table(heads,rows){ return '<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'; }
+const where=r=>esc(r.unit)+(r.shape?' · '+esc(r.shape):'')+(r.page?'<br><small style="color:var(--muted)">'+esc(r.page)+'</small>':'');
+function paneHTML(f,key,total){
+  const L=f[key]; if(!L.length) return '<div class="empty">✓ لا توجد نتائج في هذا القسم</div>';
+  let h='';
+  if(key==='letters') h=table(['الموضع','السورة والآية','النوع','في المصدر','في المرجع'],L.map(r=>'<tr><td>'+where(r)+'</td><td>'+esc(r.sura)+' '+r.ayah+'</td><td><span class="badge bad">'+esc(r.kind)+'</span></td><td class="q quran">'+esc(r.src)+'</td><td class="q quran">'+esc(r.ref)+'</td></tr>'));
+  if(key==='marks') h=table(['الموضع','السورة والآية','في المصدر','في المرجع','وصف الفرق','التصنيف'],L.map(r=>'<tr><td>'+where(r)+'</td><td>'+esc(r.sura)+' '+r.ayah+'</td><td class="q quran">'+esc(r.src)+'</td><td class="q quran">'+esc(r.ref)+'</td><td>'+esc(r.desc)+'</td><td><span class="badge '+(KIND[r.kind]||'bad')+'">'+esc(r.kind)+'</span></td></tr>'));
+  if(key==='spacing') h=table(['الموضع','السورة والآية','في المصدر','في المرجع','النوع'],L.map(r=>'<tr><td>'+where(r)+'</td><td>'+esc(r.sura)+' '+r.ayah+'</td><td class="q quran">'+esc(r.src)+'</td><td class="q quran">'+esc(r.ref)+'</td><td><span class="badge info">'+esc(r.kind)+'</span></td></tr>'));
+  if(key==='missing') h=table(['الموضع في المصحف','عدد الكلمات','الكلمات'],L.map(r=>'<tr><td>'+esc(r.where)+'</td><td>'+r.words+'</td><td class="quran">'+esc(r.text)+'</td></tr>'));
+  if(key==='dups') h=table(['الموضع في المصحف','عدد الكلمات','المربعات'],L.map(r=>'<tr><td>'+esc(r.where)+'</td><td>'+r.words+'</td><td>'+esc(r.boxes)+'</td></tr>'));
+  if(key==='unlocated') h=table(['الموضع','النص'],L.map(r=>'<tr><td>'+where(r)+'</td><td class="quran">'+esc(r.text)+'</td></tr>'));
+  if(key==='numbers') h=table(['الموضع','الرقم المكتوب','نهاية الآية في المرجع'],L.map(r=>'<tr><td>'+where(r)+'</td><td>'+r.written+'</td><td>'+esc(r.found)+'</td></tr>'));
+  if(total>L.length) h+='<div class="more">يُعرض أول '+L.length+' من '+total+'؛ التقرير الكامل في ملف Excel.</div>';
+  return h;
+}
+function showResults(r){
+  renderDisc(r.disclaimer);
+  $('#files').innerHTML='';
+  r.files.forEach((f,idx)=>{
+    const c=f.counts, nOk=c.numbers_ok===c.numbers_total;
+    const tabs=[['letters','فروق الحروف',c.letters],['marks','فروق التشكيل',c.marks+c.visual],['spacing','فروق المسافات',c.spacing],['missing','النقص',c.missing],['dups','التكرار',c.dups],['unlocated','غير محدد الموضع',c.unlocated],['numbers','الترقيم',c.numbers_total-c.numbers_ok]];
+    const stat=(n,l,cls)=>'<div class="stat '+(n?cls:'ok')+'"><b>'+fmt(n)+'</b><span>'+l+'</span></div>';
+    const el=document.createElement('div'); el.className='fcard';
+    el.innerHTML='<div class="fhead"><h3>'+esc(f.name)+'</h3><span class="range">'+esc(f.range)+'</span><span style="color:var(--muted);margin-inline-start:auto">'+fmt(f.boxes)+' مربع · '+fmt(f.words)+' كلمة</span></div>'
+     +'<div class="stats">'+stat(c.letters,'فروق الحروف','bad')+stat(c.marks,'أخطاء التشكيل','bad')+stat(c.visual,'تدقيق بصري','amber')+stat(c.spacing,'فروق المسافات','info')+stat(c.missing,'مواضع نقص','bad')+stat(c.dups,'مواضع تكرار','bad')+stat(c.unlocated,'غير محدد','amber')
+     +'<div class="stat '+(nOk?'ok':'bad')+'"><b>'+fmt(c.numbers_ok)+'/'+fmt(c.numbers_total)+'</b><span>الترقيم المتسق</span></div></div>'
+     +'<div class="tabs"></div><div class="pane"></div>';
+    const tb=el.querySelector('.tabs'), pane=el.querySelector('.pane');
+    const first=tabs.findIndex(t=>t[2]>0);
+    tabs.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.innerHTML=t[1]+'<em>'+fmt(t[2])+'</em>';
+      b.onclick=()=>{tb.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');pane.innerHTML=paneHTML(f,t[0],t[2]);};tb.appendChild(b);});
+    tb.children[first<0?0:first].click();
+    $('#files').appendChild(el);
+  });
+  $('#notes').innerHTML=r.notes.filter(n=>n.trim()).map(n=>n.startsWith('ملاحظات')?'<li class="h">'+esc(n)+'</li>':'<li>'+esc(n.replace(/^•\s*/,''))+'</li>').join('');
+  $('#res').classList.remove('hide');
+  $('#res').scrollIntoView({behavior:'smooth'});
+}
+renderChips(); boot();
+</script>
+</body></html>
